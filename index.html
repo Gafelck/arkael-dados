@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arkael Dados: dados públicos que qualquer pessoa entende</title>
-<meta name="description" content="Estudos com dados públicos do Brasil: previsão de queimadas na Amazônia e o ensino superior, do curso ao emprego.">
+<meta name="description" content="Estudos com dados públicos do Brasil: fogo e desmatamento na Amazônia e o ensino superior, do curso ao emprego.">
 <link rel="canonical" href="https://dados.arkael.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arkael Dados">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://dados.arkael.com.br/">
 <meta property="og:title" content="Arkael Dados">
-<meta property="og:description" content="Estudos com dados públicos do Brasil: queimadas na Amazônia e o ensino superior, do curso ao emprego.">
+<meta property="og:description" content="Estudos com dados públicos do Brasil: fogo e desmatamento na Amazônia e o ensino superior, do curso ao emprego.">
 <meta property="og:image" content="https://dados.arkael.com.br/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@ a{color:inherit;text-underline-offset:4px}
 header{padding:clamp(28px,6vw,84px) var(--lado) clamp(28px,4vw,56px);display:grid;gap:16px}
 h1{font-size:clamp(2.6rem,7.4vw,6.6rem);line-height:.98;font-stretch:120%;font-weight:720;letter-spacing:-.025em}
 header p{font-size:1.2rem;max-width:46ch}
-article{display:grid;grid-template-columns:7fr 5fr;gap:14px clamp(24px,5vw,80px);align-items:start;padding:clamp(28px,4vw,52px) var(--lado);border-top:1px solid var(--linha)}
+article{display:grid;grid-template-columns:64px 7fr 5fr;gap:14px clamp(20px,2.6vw,40px);align-items:start;padding:clamp(28px,4vw,52px) var(--lado);border-top:1px solid var(--linha)}
 h2{font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.12;font-stretch:112%;font-weight:680;letter-spacing:-.015em;text-wrap:balance}
 h2 a{text-decoration-thickness:2px;text-decoration-color:var(--linha)}
 h2 a:hover{text-decoration-color:currentColor}
@@ -36,15 +36,15 @@ article p{max-width:52ch}
 article p+p{margin-top:8px;color:var(--suave);font-size:.95rem}
 footer{padding:28px var(--lado) 44px;border-top:1px solid var(--linha);font-size:.95rem;color:var(--suave)}
 footer p{max-width:76ch}
-@media(max-width:760px){article{grid-template-columns:1fr}}
+@media(max-width:760px){article{grid-template-columns:1fr}article img{width:52px;height:52px}}
 </style>
 </head>
 <body>
 <header><h1>Arkael Dados</h1><p>Dados públicos do Brasil, explicados para qualquer pessoa entender e usar.</p></header>
 <main>
-<article><h2><a href="queimadas/">Onde deve ter mais fogo na Amazônia no começo de 2027?</a></h2>
-<div><p>Previsão por município de janeiro a março, histórico desde 2003 e a relação com o El Niño e a chuva.</p><p>Dados do INPE, da NOAA, do CHIRPS e do IBGE.</p></div></article>
-<article><h2><a href="https://gafelck.github.io/diplomapa/">Como é o ensino superior no Brasil, do curso ao emprego?</a></h2>
+<article><img src="ambiente/icone.svg" width="64" height="64" alt=""><h2><a href="ambiente/">O que está acontecendo com o fogo e o desmatamento na Amazônia?</a></h2>
+<div><p>Previsão de fogo por município de janeiro a março de 2027, o histórico dos dois e a relação do fogo com o El Niño e a chuva.</p><p>Dados do INPE, da NOAA, do CHIRPS e do IBGE.</p></div></article>
+<article><img src="diplomapa.svg" width="64" height="64" alt=""><h2><a href="https://gafelck.github.io/diplomapa/">Como é o ensino superior no Brasil, do curso ao emprego?</a></h2>
 <div><p>O Diplomapa mostra quantas pessoas se formam em cada curso e estado, quem são elas e, em vários cursos, os cargos e salários da área.</p><p>Dados do INEP, do Ministério do Trabalho e do IBGE.</p></div></article>
 </main>
 <footer><p>Projeto independente, sem vínculo com órgãos do governo. Esta página não coleta dados de quem a visita.</p></footer>
