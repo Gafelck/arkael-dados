@@ -17,7 +17,7 @@ Fogo e desmatamento no Brasil: https://dados.arkael.com.br/ambiente/
 O nome junta "queima" e "mata". Lido em voz alta, também pergunta: que mata está queimando?
 
 - Focos de fogo e mapa de risco do INPE, atualizados todo dia
-- Ficha de cada município, com fogo e desmatamento
+- Ficha de cada município, com focos de fogo, área queimada e desmatamento
 - Previsão de focos de fogo por município, de janeiro a março de 2027
 - Histórico do fogo desde 2003 e do desmatamento nos seis biomas
 - Relação do fogo com o El Niño e a chuva
@@ -37,7 +37,6 @@ O código do Diplomapa fica em [outro repositório](https://github.com/Gafelck/d
 
 ### Próximos passos
 
-- Incluir no Queimata a área queimada de cada município
 - Criar um estudo sobre direitos e serviços públicos
 
 ## Princípios
@@ -54,6 +53,7 @@ O código do Diplomapa fica em [outro repositório](https://github.com/Gafelck/d
 | Focos de fogo | [Programa Queimadas, INPE](https://terrabrasilis.dpi.inpe.br/queimadas/portal/) (satélite AQUA) |
 | Risco de fogo | [Programa Queimadas, INPE](https://terrabrasilis.dpi.inpe.br/queimadas/portal/), modelo versão 2.2 |
 | Desmatamento | [PRODES, INPE/TerraBrasilis](https://terrabrasilis.dpi.inpe.br/) (CC BY-SA 4.0) |
+| Área queimada | [MapBiomas Fogo, Coleção 5.1](https://brasil.mapbiomas.org/downloads/estatisticas/) (CC BY 4.0) |
 | El Niño | [Índice RONI, NOAA](https://www.cpc.ncep.noaa.gov/) |
 | Chuva | [CHIRPS, Universidade da Califórnia](https://www.chc.ucsb.edu/data/chirps) |
 | Municípios | [IBGE](https://www.ibge.gov.br/) |
