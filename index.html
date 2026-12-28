@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arkael Dados: dados públicos que qualquer pessoa entende</title>
-<meta name="description" content="Estudos com dados públicos do Brasil: fogo e desmatamento na Amazônia e o ensino superior, do curso ao emprego.">
+<meta name="description" content="Estudos com dados públicos do Brasil: fogo e desmatamento, com o Queimata, e o ensino superior, com o Diplomapa.">
 <link rel="canonical" href="https://dados.arkael.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arkael Dados">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://dados.arkael.com.br/">
 <meta property="og:title" content="Arkael Dados">
-<meta property="og:description" content="Estudos com dados públicos do Brasil: fogo e desmatamento na Amazônia e o ensino superior, do curso ao emprego.">
+<meta property="og:description" content="Estudos com dados públicos do Brasil: fogo e desmatamento, com o Queimata, e o ensino superior, com o Diplomapa.">
 <meta property="og:image" content="https://dados.arkael.com.br/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,13 +37,18 @@ article p+p{margin-top:8px;color:var(--suave);font-size:.95rem}
 footer{padding:28px var(--lado) 44px;border-top:1px solid var(--linha);font-size:.95rem;color:var(--suave)}
 footer p{max-width:76ch}
 @media(max-width:760px){article{grid-template-columns:1fr}article img{width:52px;height:52px}}
+.nome{display:block;margin-bottom:10px;font-size:clamp(2.1rem,4.4vw,3.6rem);font-stretch:112%;font-weight:760;letter-spacing:-.02em;line-height:1}
+.marca svg{flex:none}.nome i{font-style:normal}.nf{color:#C8321E}.nm{color:#1C7148}.ng{color:#A86A12;background:linear-gradient(90deg,#C8321E,#C9740C 50%,#1C7148);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(forced-colors:active){.ng{-webkit-text-fill-color:currentColor}}
+h2 a .perg{text-decoration:inherit}h2 a:has(.nome){text-decoration:none}h2 a .perg{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--linha)}h2 a:hover .perg{text-decoration-color:currentColor}
+.menor{font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.18}
 </style>
 </head>
 <body>
 <header><h1>Arkael Dados</h1><p>Dados públicos do Brasil, explicados para qualquer pessoa entender e usar.</p></header>
 <main>
-<article><img src="ambiente/icone.svg" width="64" height="64" alt=""><h2><a href="ambiente/">O que está acontecendo com o fogo e o desmatamento na Amazônia?</a></h2>
-<div><p>Previsão de fogo por município de janeiro a março de 2027, o histórico dos dois e a relação do fogo com o El Niño e a chuva.</p><p style="color:inherit;font-size:inherit">Focos de fogo por estado, município e bioma, de 2003 a 2025, e o desmatamento nos seis biomas do país.</p><p>Dados do INPE, da NOAA, do CHIRPS e do IBGE.</p></div></article>
+<article><img src="ambiente/icone.svg" width="64" height="64" alt=""><h2 class="menor"><a href="ambiente/"><strong class="nome"><i class="nf">quei</i><i class="ng">ma</i><i class="nm">ta</i></strong> <span class="perg">Que mata está queimando? O fogo e o desmatamento na Amazônia e no Brasil</span></a></h2>
+<div><p>Focos de fogo e mapa de risco atualizados todo dia, a previsão para o começo de 2027 e a ficha de cada município.</p><p style="color:inherit;font-size:inherit">O histórico do fogo desde 2003 e do desmatamento nos seis biomas do país.</p><p>Dados do INPE, da NOAA, do CHIRPS e do IBGE.</p></div></article>
 <article><img src="diplomapa.svg" width="64" height="64" alt=""><h2><a href="https://gafelck.github.io/diplomapa/">Como é o ensino superior no Brasil, do curso ao emprego?</a></h2>
 <div><p>O Diplomapa mostra quantas pessoas se formam em cada curso e estado, quem são elas e, em vários cursos, os cargos e salários da área.</p><p>Dados do INEP, do Ministério do Trabalho e do IBGE.</p></div></article>
 </main>

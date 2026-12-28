@@ -10,12 +10,16 @@ O Brasil publica muitos dados, mas boa parte deles chega em arquivos grandes e t
 
 ## Os estudos
 
-### Fogo e desmatamento na Amazônia
+### Queimata
 
-https://dados.arkael.com.br/ambiente/
+Fogo e desmatamento no Brasil: https://dados.arkael.com.br/ambiente/
 
+O nome junta "queima" e "mata". Lido em voz alta, também pergunta: que mata está queimando?
+
+- Focos de fogo e mapa de risco do INPE, atualizados todo dia
+- Ficha de cada município, com fogo e desmatamento
 - Previsão de focos de fogo por município, de janeiro a março de 2027
-- Histórico do fogo desde 2003 e do desmatamento desde 2008
+- Histórico do fogo desde 2003 e do desmatamento nos seis biomas
 - Relação do fogo com o El Niño e a chuva
 - Planilha da previsão para baixar
 
@@ -33,7 +37,7 @@ O código do Diplomapa fica em [outro repositório](https://github.com/Gafelck/d
 
 ### Próximos passos
 
-- Levar o estudo de fogo e desmatamento para o Brasil inteiro
+- Incluir no Queimata a área queimada de cada município
 - Criar um estudo sobre direitos e serviços públicos
 
 ## Princípios
@@ -43,11 +47,12 @@ O código do Diplomapa fica em [outro repositório](https://github.com/Gafelck/d
 - **Linguagem simples:** sem exigir conhecimento técnico.
 - **Privacidade:** as páginas deste repositório não coletam dados de quem visita.
 
-## Fontes do estudo de fogo e desmatamento
+## Fontes do Queimata
 
 | Dado | Fonte |
 |---|---|
 | Focos de fogo | [Programa Queimadas, INPE](https://terrabrasilis.dpi.inpe.br/queimadas/portal/) (satélite AQUA) |
+| Risco de fogo | [Programa Queimadas, INPE](https://terrabrasilis.dpi.inpe.br/queimadas/portal/), modelo versão 2.2 |
 | Desmatamento | [PRODES, INPE/TerraBrasilis](https://terrabrasilis.dpi.inpe.br/) (CC BY-SA 4.0) |
 | El Niño | [Índice RONI, NOAA](https://www.cpc.ncep.noaa.gov/) |
 | Chuva | [CHIRPS, Universidade da Califórnia](https://www.chc.ucsb.edu/data/chirps) |
@@ -57,11 +62,11 @@ O código do Diplomapa fica em [outro repositório](https://github.com/Gafelck/d
 
 As análises usam Python, PostgreSQL com PostGIS e Power BI. As páginas são feitas em HTML, CSS e JavaScript, sem bibliotecas externas. O desenvolvimento teve apoio de inteligência artificial.
 
-Este repositório guarda só as páginas publicadas. Os programas de análise e os dados brutos não estão aqui.
+Este repositório guarda as páginas publicadas e os dois programas que atualizam os focos e o mapa de risco todo dia, na pasta `recentes`. Os demais programas de análise e os dados brutos não estão aqui.
 
 ## Uso e licença
 
-Os dados e gráficos do estudo de fogo e desmatamento podem ser reutilizados com crédito ao Arkael Dados e às fontes, nos termos da licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br). A fonte Archivo tem licença própria, em `archivo-licenca.txt`.
+Os dados e gráficos do Queimata, exceto o mapa de risco de fogo, podem ser reutilizados com crédito ao Arkael Dados e às fontes, nos termos da licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br). O risco de fogo é calculado pelo INPE e aparece aqui com crédito, para uso informativo e sem fins comerciais. A fonte Archivo tem licença própria, em `archivo-licenca.txt`.
 
 ## Aviso
 
