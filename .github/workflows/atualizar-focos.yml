@@ -22,12 +22,19 @@ jobs:
       - uses: actions/checkout@v5
       - name: Baixar e somar os focos do INPE
         run: python3 recentes/atualizar.py
+      - name: Montar o mapa de risco de fogo
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/amb"
+          "$RUNNER_TEMP/amb/bin/pip" install --quiet numpy==2.5.3 h5py==3.16.0 pillow==13.0.0 pyproj==3.8.0
+          "$RUNNER_TEMP/amb/bin/python" recentes/risco.py
       - name: Guardar e publicar
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add recentes/dados.json
+          git add recentes/dados.json recentes/risco.json recentes/risco.png
           if git diff --cached --quiet; then
             echo "Nada novo para publicar."
             exit 0
