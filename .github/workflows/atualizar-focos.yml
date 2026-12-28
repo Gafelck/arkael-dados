@@ -1,0 +1,40 @@
+name: Atualizar focos recentes
+
+on:
+  schedule:
+    # 9h47 e 14h47 no horário de Brasília
+    - cron: "47 12 * * *"
+    - cron: "47 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: atualizar-focos
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Baixar e somar os focos do INPE
+        run: python3 recentes/atualizar.py
+      - name: Guardar e publicar
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add recentes/dados.json
+          if git diff --cached --quiet; then
+            echo "Nada novo para publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza os focos recentes"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
