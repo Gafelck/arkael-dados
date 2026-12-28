@@ -152,6 +152,7 @@ section{padding-block:clamp(40px,5vw,68px)}
 <p class="ex" id="ex">Ou veja um exemplo: <button data-c="1500602">Altamira, PA</button><button data-c="5003207">Corumbá, MS</button><button data-c="2903201">Barreiras, BA</button></p><p id="nada" role="status"></p></div>
 <div id="ficha" hidden>
 <div class="topo-ficha"><div><h2 id="nome" tabindex="-1"></h2><p class="lide" id="lide"></p><dl class="fatos" id="fatos"></dl></div><svg class="local" id="local" role="img"></svg></div>
+<section id="agora" style="border-top:0;padding-top:0"><div class="cab"><h2 id="h-agora"></h2><p id="p-agora"></p></div><figure id="f-agora"><figcaption><h3 id="h-dias"></h3></figcaption><div class="graf" id="g-dias" style="max-width:820px"></div></figure><p class="nota" id="n-agora"></p></section>
 <div class="previ" id="previ"></div>
 <section style="border-top:0"><div class="cab"><h2>Fogo</h2></div><figure><figcaption><h3>Focos por ano</h3><p id="p-ano"></p></figcaption><div class="graf" id="g-ano"></div><details><summary>Ver os números</summary><div class="rola" id="t-ano"></div></details></figure>
 </section>
@@ -165,6 +166,7 @@ section{padding-block:clamp(40px,5vw,68px)}
 <section id="dados"><div class="cab"><h2>Dados e métodos</h2></div><div class="par"><dl>
 <div><dt>De onde vêm os focos</dt><dd>Programa Queimadas, INPE, satélite de referência AQUA. São anos completos, de 2003 a 2025.</dd></div>
 <div><dt>Como cada foco vai para um município</dt><dd>Pela posição do foco dentro dos limites de 2025 do IBGE, em todos os anos. Assim, municípios criados depois de 2003 também têm histórico. Por isso, um número pode ser um pouco diferente do que está na página do Brasil, que usa o município informado pelo INPE.</dd></div>
+<div><dt>Focos recentes</dt><dd>Vêm dos arquivos diários do INPE e são atualizados todo dia. Usam o município informado pelo INPE, e por isso podem diferir um pouco da contagem anual, que usa a posição do foco. Dia sem registro é aquele em que o AQUA não trouxe nenhum foco no país. <a href="../recentes/">Veja o Brasil inteiro</a>.</dd></div>
 <div><dt>Média do município</dt><dd>É a média de focos por ano, de 2003 a 2025.</dd></div>
 </dl><dl>
 <div><dt>O satélite está mudando de horário</dt><dd>Desde 2022, o AQUA passa cada vez mais tarde e, em alguns dias, não registrou dados. Compare os anos recentes com cautela.</dd></div>
@@ -183,7 +185,7 @@ const D={"m":[[5200050,"Abadia de Goiás",8,143,558,508,[0,1,2,2,11,0,2,5,0,2,0,
 const $=s=>document.querySelector(s),N=(n,c=0)=>n.toLocaleString('pt-BR',{maximumFractionDigits:c}),dica=$('#dica'),soma=a=>a.reduce((x,y)=>x+y,0);
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const L=D.m.map(r=>({c:r[0],n:r[1],u:r[2],uf:D.ufs[r[2]][0],est:D.ufs[r[2]][1],km:r[3],x:r[4],y:r[5],a:r[6],m:r[7],d:r[8],bi:r[9],nf:r[10],p:r[11],q:r[12],b:limpa(r[1]),k:limpa(r[1]+' '+D.ufs[r[2]][0])})),por={};L.forEach(r=>por[r.c]=r);let atual;
+const L=D.m.map(r=>({c:r[0],n:r[1],u:r[2],uf:D.ufs[r[2]][0],est:D.ufs[r[2]][1],km:r[3],x:r[4],y:r[5],a:r[6],m:r[7],d:r[8],bi:r[9],nf:r[10],p:r[11],q:r[12],b:limpa(r[1]),k:limpa(r[1]+' '+D.ufs[r[2]][0])})),por={};L.forEach(r=>por[r.c]=r);let atual,H=null;
 const FO=n=>n===1?'1 foco':N(n)+' focos',PV=v=>v<5?'menos de 5 focos':N(Math.round(v))+' focos';
 function mostra(e,t){dica.innerHTML=t;dica.style.visibility='visible';const r=dica.getBoundingClientRect();dica.style.transform=`translate(${Math.max(6,Math.min(innerWidth-r.width-6,e.clientX+14))}px,${e.clientY+r.height+24>innerHeight?e.clientY-r.height-12:e.clientY+16}px)`}
 const some=()=>dica.style.visibility='hidden';addEventListener('scroll',some,{passive:true});
@@ -210,9 +212,17 @@ function ficha(r,foco){atual=r;some();$('#ficha').hidden=false;$('#nada').textCo
  $('#p-desm').textContent=dt?`De 2017 a 2025, o município perdeu ${K(dt)} km² de vegetação nativa.`:'O INPE não mapeou derrubada de vegetação nativa aqui de 2017 a 2025.';$('#tem-desm').style.display=dt?'':'none';
  const md=Math.max(...r.d);$('#f-desm').innerHTML=(dt?[['Parte da área do município',pc<.1?'Menos de 0,1%':N(pc,1)+'%'],['Derrubado em 2025',du?K(du)+' km²':'Nada mapeado'],['Ano com mais derrubada',`${2017+r.d.indexOf(md)}, com ${K(md)} km²`],[r.bi.length>1?'Biomas atingidos':'Bioma atingido',r.bi.map(b=>r.bi.length>1?`${D.biomas[b[0]]} (${b[1]/dt<.01?'menos de 1':Math.round(100*b[1]/dt)}%)`:D.biomas[b[0]]).join(', ')]]:[]).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
  $('#n-desm').textContent=r.nf>=.01?`Os números incluem ${K(r.nf)} km² derrubados em áreas da Amazônia que não são floresta, como campos e savanas. Nessas áreas, o INPE juntou 2017 e 2018 em um só mapa, e por isso a barra de 2018 pode parecer maior.`:'';
- desenha();$('#t-ano').innerHTML='<table><thead><tr><th scope="col">Ano</th><th scope="col">Focos</th></tr></thead><tbody>'+r.a.map((v,i)=>`<tr><td>${2003+i}</td><td>${N(v)}</td></tr>`).reverse().join('')+'</tbody></table>';
+ agora();desenha();$('#t-ano').innerHTML='<table><thead><tr><th scope="col">Ano</th><th scope="col">Focos</th></tr></thead><tbody>'+r.a.map((v,i)=>`<tr><td>${2003+i}</td><td>${N(v)}</td></tr>`).reverse().join('')+'</tbody></table>';
  const pq=r.km<300||soma(r.a.slice(-5))<10;$('#aviso').textContent=pq?'Este município é pequeno ou teve poucos focos. Nesse caso, um ou dois focos já mudam muito a comparação.':'';
  history.replaceState(null,'','#'+r.c);document.title=`Fogo e desmatamento em ${r.n}, ${r.uf} | Arkael Dados`;if(foco){$('#nome').focus({preventScroll:true});$('#ficha').scrollIntoView()}}
+const dia=k=>k.slice(8)+'/'+k.slice(5,7),antes=(k,n)=>{const d=new Date(k+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)};
+function agora(){const r=atual,s=$('#agora');s.style.display=H&&r?'':'none';if(!H||!r)return;
+ const j=[...Array(30)].map((_,i)=>antes(H.ultimo,29-i)),tem=k=>H.dias[k]&&!H.dias[k].falha,v=k=>{const m=H.dias[k]?.m||{};for(const c in m)if(c.startsWith(r.c+'|'))return m[c];return 0},ok=j.filter(tem),fal=j.filter(k=>!tem(k)),t7=soma(ok.slice(-7).map(v)),t=soma(ok.map(v)),mx=Math.max(...ok.map(v)),pk=ok.find(k=>v(k)===mx),novo=r.c===5101837;
+ $('#h-agora').textContent=novo?'Focos recentes':t7?`${FO(t7)} nos últimos 7 dias`:'Nenhum foco nos últimos 7 dias';
+ $('#p-agora').textContent=novo?'Este município é novo, e os arquivos diários do INPE ainda não trazem os focos dele separados.':(t?`Em 30 dias, ${t===1?'foi 1 foco':`foram ${N(t)} focos`}.${mx>1?` O dia com mais focos foi ${dia(pk)}, com ${N(mx)}.`:''}`:'Também não houve nenhum em 30 dias.')+` Dados até ${dia(H.ultimo)}/${H.ultimo.slice(0,4)}.`;
+ $('#n-agora').textContent=novo?'':(fal.length?`${fal.length>1?'Dias':'Dia'} sem registro do satélite, fora da conta: ${fal.map(dia).join(', ')}. `:'')+'Nuvens podem esconder o fogo: nenhum foco não garante que não houve fogo.';
+ $('#f-agora').style.display=t&&!novo?'':'none';if(!t||novo)return;$('#h-dias').textContent=`Focos por dia, ${dia(j[0])} a ${dia(H.ultimo)}`;
+ colunas($('#g-dias'),j.map(k=>({k:+k.slice(8),v:tem(k)?v(k):0,c:'var(--fogo)',r:k===pk,t:`<b>${dia(k)}</b><br>${tem(k)?FO(v(k)):'Sem registro do satélite'}`})),{h:210,rot:`Focos por dia em ${r.n}, nos últimos 30 dias. O maior foi ${N(mx)}, em ${dia(pk)}.`})}
 function desenha(){const r=atual;if(!r)return;const t=soma(r.a),med=t/23,mx=Math.max(...r.a);
  $('#p-ano').textContent=t?`A linha escura marca a média do município, de ${N(med,med<10?1:0)} por ano. Em cor forte, os anos acima dela.`:'Nenhum foco registrado no período.';
  colunas($('#g-ano'),r.a.map((v,i)=>({k:2003+i,v,c:v>med?'var(--fogo)':'#DDA79D',r:v===mx&&mx>0&&r.a.indexOf(mx)===i||i===r.a.length-1,t:`<b>${2003+i}</b><br>${FO(v)}`})),{h:280,media:med,rot:`Focos por ano em ${r.n}, de 2003 a 2025.`});
@@ -227,7 +237,7 @@ $('#sug').addEventListener('keydown',e=>{const li=document.activeElement.closest
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)ficha(por[b.dataset.c],1);else if(!e.target.closest('.campo'))$('#sug').innerHTML=''});
 $('#baixar').onclick=()=>{const r=atual,l=['municipio;uf;codigo_ibge;ano;focos;desmatamento_km2'].concat(r.a.map((v,i)=>[r.n,r.uf,r.c,2003+i,v,String(r.d[i-14]??'').replace('.',',')].join(';'))),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+l.join('\r\n')],{type:'text/csv'}));a.download=`fogo_desmatamento_${limpa(r.n).replace(/ /g,'_')}_${r.uf.toLowerCase()}.csv`;a.click()};
 const abre=()=>{const r=por[location.hash.slice(1)];if(r&&r!==atual)ficha(r)};addEventListener('hashchange',abre);abre();
-document.fonts.ready.then(desenha);let lg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lg){lg=innerWidth;desenha()}});
+fetch('../recentes/dados.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{H=d;agora()}).catch(()=>{});document.fonts.ready.then(()=>{desenha();agora()});let lg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lg){lg=innerWidth;desenha();agora()}});
 </script>
 </body>
 </html>
