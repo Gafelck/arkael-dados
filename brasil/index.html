@@ -119,12 +119,13 @@ html{scroll-padding-top:90px}
 section{padding-block:clamp(40px,5vw,68px)}
 @media(max-width:860px){.abre{grid-template-columns:1fr}.multi{grid-template-columns:1fr 1fr}.mapa{justify-self:center}#recorte{margin:0;width:100%}html{scroll-padding-top:150px}}
 @media(max-width:520px){.multi{grid-template-columns:1fr}}
+.troca{flex-wrap:wrap}
 </style>
 </head>
 <body>
 <header class="topo"><a class="marca" href="#visao"><svg width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14322B"/><path fill="#FEB24C" d="M16 3.2c-6 0-10.4 4.4-10.4 10.1 0 6.6 6.6 11.5 10.4 15.7 3.8-4.2 10.4-9.1 10.4-15.7C26.4 7.6 22 3.2 16 3.2z"/><path fill="#14322B" d="M16.9 4.9c.2 3 4.7 4.4 4.7 8.3 0 2.5-2.4 4.1-5.6 4.1s-5.6-1.7-5.6-4.2c0-2 1.1-3.2 2.1-4.4.2 1.1.7 1.8 1.5 2.1-.3-2.4.9-4.5 2.9-5.9z"/><path fill="#FEB24C" d="M15.25 17.5v-5.1h1.5v5.1z"/><path fill="#14322B" d="M14.7 19.600l2.600-1.500v5.300h-2.600z"/></svg><span><strong>Fogo e desmatamento</strong>no Brasil</span></a>
 <nav aria-label="Áreas"><a href="../">Arkael Dados</a><a href="#visao" aria-current="page">Visão geral</a><a href="#queimadas">Queimadas</a><a href="#desmatamento">Desmatamento</a><a href="#dados">Dados e métodos</a></nav></header>
-<nav class="troca" aria-label="Lugar"><a href="../ambiente/">Amazônia</a><a href="../brasil/" aria-current="page">Brasil inteiro</a><a href="../municipio/">Seu município</a></nav>
+<nav class="troca" aria-label="Lugar"><a href="../ambiente/">Amazônia</a><a href="../brasil/" aria-current="page">Brasil inteiro</a><a href="../municipio/">Seu município</a><a href="../recentes/">Focos recentes</a></nav>
 <div class="filtros"><label>Bioma<select id="fb"></select></label><label>Ano<select id="fa"></select></label><button id="limpa" hidden>Limpar filtros</button><span id="recorte" aria-live="polite"></span></div>
 <main>
 <div class="abre" id="visao">
@@ -218,8 +219,8 @@ function tudo(){some();const ano=D.anos[a],t=tot(b,a),ms=Mm[b][a],pico=ms.indexO
  barras($('#g-mun'),D.mun[b][a].map(([n,s,v])=>[curto(n)+', '+s,v,`<b>${n}, ${s}</b><br>${N(v)} focos`]),`Municípios com mais focos em ${ano}`);
  /* desmatamento */
  const q=b?[b-1]:[0,1,2,3,4,5],mu=$('#multi');mu.className='multi'+(b?' um':'');$('#aviso-esc').textContent=b?'':'Cada gráfico tem sua própria escala: compare o formato, não a altura.';
- mu.innerHTML=q.map(i=>{const d=D.desm[i],p=Math.round((d[8]/d[7]-1)*100);return`<figure><figcaption><h3>${D.biomas[i]}</h3><p>${N(d[8])} km² em 2025, ${Math.abs(p)}% ${p>0?'a mais':'a menos'} que em 2024</p></figcaption><div class="graf" id="d${i}"></div></figure>`}).join('');
- q.forEach(i=>colunas($('#d'+i),D.desm[i].map((v,j)=>({k:2017+j,v,c:2017+j===ano?'#8C510A':'#CDB08C',r:2017+j===ano,t:`<b>${D.biomas[i]}, ${2017+j}</b><br>${N(v)} km² derrubados`})),{h:b?270:190,rot:`Desmatamento por ano em ${D.biomas[i]}, de 2017 a 2025. Em 2025 foram ${N(D.desm[i][8])} km².`}));
+ mu.innerHTML=q.map(i=>{const d=D.desm[i],p=Math.round((d.at(-1)/d.at(-2)-1)*100);return`<figure><figcaption><h3>${D.biomas[i]}</h3><p>${N(d.at(-1))} km² em 2025, ${Math.abs(p)}% ${p>0?'a mais':'a menos'} que em ${ 2025-1}</p></figcaption><div class="graf" id="d${i}"></div></figure>`}).join('');
+ q.forEach(i=>colunas($('#d'+i),D.desm[i].map((v,j)=>({k:2017+j,v,c:2017+j===ano?'#8C510A':'#CDB08C',r:2017+j===ano,t:`<b>${D.biomas[i]}, ${2017+j}</b><br>${N(v)} km² derrubados`})),{h:b?270:190,rot:`Desmatamento por ano em ${D.biomas[i]}, de 2017 a 2025. Em 2025 foram ${N(D.desm[i].at(-1))} km².`}));
 }
 $('#fb').innerHTML=['Brasil inteiro',...D.biomas].map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('#fa').innerHTML=D.anos.map((n,i)=>`<option value="${i}">${n}</option>`).reverse().join('');
 $('#fb').onchange=e=>{b=+e.target.value;tudo()};$('#fa').onchange=e=>{a=+e.target.value;tudo()};$('#limpa').onclick=()=>{b=0;a=ULT;tudo()};
