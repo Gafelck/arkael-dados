@@ -130,6 +130,7 @@ section{padding-block:clamp(40px,5vw,68px)}
 .troca{flex-wrap:wrap}
 @media(max-width:860px){.prev{grid-template-columns:1fr}}
 .esboco{background:#FEB24C;color:var(--tinta);padding:8px var(--lado);font-size:.92rem;font-weight:600}
+.mapa[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -141,7 +142,10 @@ section{padding-block:clamp(40px,5vw,68px)}
 <main>
 <div class="abre" id="visao">
  <div class="texto"><h1 id="h">Carregando os focos recentes…</h1><p class="lide" id="lide"></p><dl class="fatos" id="fatos"></dl><p class="nota" id="falha"></p></div>
- <div class="mapa"><h3 id="h-mapa"></h3><svg id="mapa" role="img"></svg><div class="legenda" id="leg"></div><p class="nota" style="margin-top:8px">Toque em um estado para ver só os números dele.</p></div>
+ <div class="mapa"><h3>Risco de fogo e focos</h3><p class="nota" id="n-risco"></p><fieldset class="escolha" style="margin:10px 0"><legend>Mostrar</legend><label><input type="checkbox" id="vr" checked> Risco de fogo</label><label><input type="checkbox" id="vf" checked> Focos</label></fieldset>
+ <svg id="risco" role="img"></svg><div class="legenda" id="leg-risco"></div>
+ <p class="nota" style="margin-top:10px">O risco muda com a estação: em dezembro, a seca está no Nordeste e em Roraima; de agosto a outubro, em boa parte da Amazônia.</p>
+ <details><summary>Ver o risco por estado</summary><div class="rola" id="t-risco"></div></details></div>
 </div>
 <p class="aviso">Esta página não é um alerta de emergência. Um foco é um ponto de calor visto por satélite, e os dados são do dia anterior ou mais antigos. Se você vir fogo, ligue 193.</p>
 <section id="dias">
@@ -151,6 +155,7 @@ section{padding-block:clamp(40px,5vw,68px)}
 </section>
 <section id="onde">
  <div class="cab"><h2>Onde houve mais focos</h2><p>Total dos últimos sete dias com registro. Lugares grandes tendem a somar mais focos. Toque no nome do município para ver a história dele.</p></div>
+ <figure style="max-width:620px"><figcaption><h3 id="h-mapa"></h3><p>Toque em um estado para ver só os números dele.</p></figcaption><div class="mapa"><svg id="mapa" role="img"></svg><div class="legenda" id="leg"></div></div></figure>
  <div class="par"><figure id="fig-uf"><figcaption><h3 id="h-uf"></h3></figcaption><div class="graf" id="g-uf"></div></figure><figure><figcaption><h3 id="h-mun"></h3></figcaption><div class="graf" id="g-mun"></div></figure></div>
 </section>
 <section id="previsao">
@@ -163,6 +168,8 @@ section{padding-block:clamp(40px,5vw,68px)}
  <div><dt>De onde vêm os focos</dt><dd>Dos arquivos diários do Programa Queimadas, do INPE. Contamos só o satélite de referência, o AQUA, na passagem da tarde. Outros satélites veem mais focos, mas somar todos contaria o mesmo fogo várias vezes.</dd></div>
  <div><dt>Quando a página muda</dt><dd>Uma vez por dia, depois que o INPE fecha o arquivo do dia anterior. Se o arquivo atrasar, a página continua mostrando o último dia disponível. Os números ainda podem ser corrigidos pelo INPE.</dd></div>
  </dl><dl>
+ <div><dt>Risco de fogo</dt><dd>Calculado todo dia pelo INPE, de 0 a 1. Considera os dias sem chuva, a vegetação, a temperatura, a umidade, o relevo e a latitude. Alto começa em 0,7 e crítico em 0,95. Não é a nossa previsão.</dd></div>
+ <div><dt>Os focos também entram no risco</dt><dd>Onde houve foco há pouco tempo e não choveu, o INPE sobe para alto o risco que seria mínimo ou baixo. Por isso, foco em área de risco alto não prova, sozinho, que o cálculo acertou.</dd></div>
  <div><dt>Média de comparação</dt><dd>É a média dos mesmos dias do calendário, de 2021 a 2025. Os dias sem dado do satélite ficam fora dos dois lados da conta.</dd></div>
  <div><dt>Dias sem dado</dt><dd>São os dias em que o AQUA não registrou nenhum foco no lugar de referência, mas outros satélites viram fogo. Zero, nesses dias, não quer dizer que não houve fogo.</dd></div>
  <div><dt>O satélite está mudando de horário</dt><dd>Desde 2022, o AQUA passa cada vez mais tarde. Compare com os anos anteriores com cautela.</dd></div>
@@ -170,6 +177,7 @@ section{padding-block:clamp(40px,5vw,68px)}
 </section>
 </main>
 <footer><p><b>Fonte:</b> focos do <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/">Programa Queimadas do INPE</a> (satélite AQUA). Contagem e previsões: Arkael Dados. Limites dos estados: IBGE.</p>
+<p>Risco de fogo: <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/">Programa Queimadas do INPE</a>, modelo versão 2.2, com o método de Setzer, Sismanoglu e Santos (2019). Aqui ele foi recortado e colorido por Arkael Dados, para uso informativo e sem fins comerciais.</p>
 <p>Projeto independente, sem vínculo com o INPE ou com qualquer órgão do governo. Esta página não coleta dados de quem a visita.</p></footer>
 <div id="dica" role="status"></div>
 <script>
@@ -186,6 +194,7 @@ const nome=l=>NOME[l]||l;
 const PREV=[{t:'Roraima, janeiro a abril de 2027',c:'Amazônia/RR',i:'2027-01-01',f:'2027-04-30',v:3250,a:1550,b:6150,n:1390,q:'2027-05-05',lim:12},
 {t:'Amazônia, janeiro a março de 2027',c:'Amazônia',i:'2027-01-01',f:'2027-03-31',v:6444,a:4100,b:11400,n:3828,q:'2027-04-05',lim:9}];
 let D,L='BR';
+let R=null;const CR=["#D3E4DA", "#FFF0B3", "#FEB24C", "#EA5A2B", "#8A0F2A", "#A9B5AF"],NR=['mínimo','baixo','médio','alto','crítico'];
 function mostra(e,t){dica.innerHTML=t;dica.style.visibility='visible';const r=dica.getBoundingClientRect();dica.style.transform=`translate(${Math.max(6,Math.min(innerWidth-r.width-6,e.clientX+14))}px,${e.clientY+r.height+24>innerHeight?e.clientY-r.height-12:e.clientY+16}px)`}
 const some=()=>dica.style.visibility='hidden';addEventListener('scroll',some,{passive:true});
 const T=(x,y,t,an='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${an}" class="${c}">${t}</text>`;
@@ -204,6 +213,7 @@ function tudo(){some();const u=D.ultimo,j=[...Array(30)].map((_,i)=>mais(u,i-29)
  const ult=ok.at(-1),mx=ok.reduce((x,k)=>val(k,L)>val(x,L)?k:x,ok[0]);
  $('#fatos').innerHTML=[['Em '+data(ult,1),foco(val(ult,L))],['Últimos 7 dias com registro',foco(t7)],['Dia com mais focos',t30?`${data(mx,1)}, com ${N(val(mx,L))}`:'nenhum'],['Dias sem dado do satélite',fal?`${fal} em 30`:'nenhum em 30']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
  $('#falha').textContent=fal?`${fal>1?'Dias':'Dia'} sem dado: ${j.filter(k=>falhou(k,L)).map(k=>data(k)).join(', ')}. ${fal>1?'Ficaram':'Ficou'} fora da soma e da média.`:'';
+ risco();
  /* mapa: sempre o Brasil inteiro */
  const okb=j.filter(k=>!falhou(k,'BR')).slice(-7),es=F.ufs.map(x=>soma(okb.map(k=>val(k,x[0])))),mp=$('#mapa');
  $('#h-mapa').textContent=`Focos por estado, ${data(okb[0])} a ${data(okb.at(-1))}`;
@@ -231,14 +241,23 @@ function tudo(){some();const u=D.ultimo,j=[...Array(30)].map((_,i)=>mais(u,i-29)
  $('#h-mun').textContent=`Municípios com mais focos ${eUf?EM[L]:'no Brasil'}`;
  barras($('#g-mun'),Object.entries(M).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([c,v])=>{const[i,n,s]=c.split('|'),q=tit(n);return[(q.length>19&&innerWidth<1100?q.slice(0,17)+'…':q)+', '+s,v,`<b>${q}, ${s}</b><br>${foco(v)}`,URLM+i]}),'Municípios com mais focos nos últimos sete dias');
  prev()}
+const pct=v=>(v>0&&v<1?'menos de 1':N(v))+'%';
+function risco(){if(!R){$('#visao .mapa').hidden=true;return}const eu=NOME[L]&&L!=='BR',q=eu?R.uf[L]:R.br,v=$('#vr').checked,f=$('#vf').checked,el=$('#risco');
+ $('#n-risco').textContent=`Risco em ${data(R.dia,1)}: ${pct(q[3]+q[4])} ${eu?(/^(em|na|no)/.exec(EM[L])[0]==='em'?'de ':/^na/.test(EM[L])?'da ':'do ')+NOME[L]:'do Brasil'} em risco alto ou crítico.`;
+ el.setAttribute('viewBox',`-4 -4 1008 ${F.alt+8}`);el.setAttribute('aria-label',`Mapa do risco de fogo no Brasil. ${pct(R.br[3]+R.br[4])} do país em risco alto ou crítico. Os números por estado estão na tabela.`);
+ el.innerHTML=(v?`<image href="risco.png?d=${R.dia}" x="0" y="0" width="1000" height="${F.alt}" preserveAspectRatio="none"/>`:'')+F.mapa.map((d,i)=>{const s=F.ufs[i][0],p=R.uf[s];return`<path d="${d}" data-u="${s}" style="cursor:pointer;fill:${v?'transparent':'var(--vazio)'};stroke:var(--tinta);stroke-width:${s===L?3:.9}" data-t="<b>${F.ufs[i][1]}</b><br>Risco alto ou crítico em ${pct(p[3]+p[4])} do estado"/>`}).join('')+(f&&R.pts?R.pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="#14322B" stroke="#fff" stroke-width="1.3" style="pointer-events:none"/>`).join(''):'');
+ vivo(el);el.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{L=x.dataset.u;tudo()});
+ $('#leg-risco').innerHTML=(v?NR.map((n,i)=>`<span><i style="background:${CR[i]}"></i>${n}</span>`).join('')+`<span><i style="background:${CR[5]}"></i>sem cálculo</span>`:'')+(f?`<span><i class="p" style="background:#14322B;width:10px;height:10px"></i>${!R.pts?'focos ainda não carregados':R.falha?'sem dado do satélite nesse dia':'foco no mesmo dia'}</span>`:'');
+ $('#t-risco').innerHTML='<table><thead><tr><th scope="col">Estado</th>'+NR.map(n=>`<th scope="col">${n}</th>`).join('')+'</tr></thead><tbody>'+[...F.ufs].sort((a,b)=>R.uf[b[0]][3]+R.uf[b[0]][4]-R.uf[a[0]][3]-R.uf[a[0]][4]).map(u=>`<tr><td>${u[1]}</td>${R.uf[u[0]].map(x=>`<td>${pct(x)}</td>`).join('')}</tr>`).join('')+'</tbody></table>'}
 const URLM=(document.querySelector('.troca a:nth-child(3)').getAttribute('href'))+'#';
 function prev(){$('#prev').innerHTML=PREV.map((p,i)=>`<div><h3>${p.t}</h3><p>Previsão: ${N(p.v)} focos, com faixa de ${N(p.a)} a ${N(p.b)}.</p><div class="graf" id="p${i}"></div><p class="st" id="s${i}"></p></div>`).join('');
  PREV.forEach((p,i)=>{const ds=Object.keys(D.dias).filter(k=>k>=p.i&&k<=p.f),c=soma(ds.map(k=>val(k,p.c))),fa=ds.filter(k=>falhou(k,p.c)).length,tem=ds.length>0,fim=D.ultimo>=p.f,m=Math.max(p.b,c)*1.08;
  svg($('#p'+i),128,`${p.t}: previsão de ${N(p.v)}, faixa de ${N(p.a)} a ${N(p.b)}, normal ${N(p.n)}. ${tem?'Contados até agora: '+N(c):'A contagem ainda não começou'}.`,w=>{const x=v=>6+(w-12)*v/m,Y=62;return`<line x1="6" x2="${w-6}" y1="${Y+9}" y2="${Y+9}" stroke="var(--linha)" stroke-width="2"/><rect x="${x(p.a)}" y="${Y}" width="${x(p.b)-x(p.a)}" height="18" rx="3" fill="var(--f2)" opacity=".55"/>${tem?`<rect x="6" y="${Y+5}" width="${Math.max(2,x(c)-6)}" height="8" fill="var(--fogo)"/>`:''}<line x1="${x(p.v)}" x2="${x(p.v)}" y1="${Y-6}" y2="${Y+24}" stroke="var(--tinta)" stroke-width="3"/>${T(x(p.v),Y-14,'previsto '+N(p.v),'middle','v')}<line x1="${x(p.n)}" x2="${x(p.n)}" y1="${Y-2}" y2="${Y+20}" stroke="var(--suave)" stroke-width="2" stroke-dasharray="3 3"/>${T(x(p.n),Y+38,'normal '+N(p.n))}${T(x(p.b),Y+38,N(p.b),'end')}${T(w-6,14,'faixa clara: resultado compatível','end')}`});
  $('#s'+i).innerHTML=(!tem?`A contagem começa em ${data(p.i,1)} de 2027. Conferência em ${data(p.q,1)}.`:`<b>${foco(c)} até ${data(ds.at(-1),1)}.</b> ${fim?'O período terminou':'O período ainda não terminou, então é cedo para dizer se acertou'}. Conferência em ${data(p.q,1)}.`)+(fa?` Dias sem dado: ${fa}. Acima de ${p.lim}, o resultado será inconclusivo.`:'')})}
 function comeca(d){D=d;const o=l=>`<option value="${l}">${nome(l)}</option>`;$('#fl').innerHTML=o('BR')+'<optgroup label="Biomas">'+F.biomas.map(o).join('')+'</optgroup><optgroup label="Estados">'+[...F.ufs].sort((x,y)=>x[1].localeCompare(y[1],'pt')).map(x=>o(x[0])).join('')+'</optgroup>';
- $('#fl').onchange=e=>{L=e.target.value;tudo()};$('#limpa').onclick=()=>{L='BR';tudo()};tudo();document.fonts.ready.then(tudo);let lg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lg){lg=innerWidth;tudo()}})}
-if(EMBUTIDO)comeca(EMBUTIDO);else fetch('dados.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(comeca).catch(()=>{$('#h').textContent='Não foi possível carregar os focos agora';$('#lide').textContent='Tente de novo em alguns minutos.'});
+ $('#fl').onchange=e=>{L=e.target.value;tudo()};$('#vr').onchange=$('#vf').onchange=risco;$('#limpa').onclick=()=>{L='BR';tudo()};tudo();document.fonts.ready.then(tudo);let lg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lg){lg=innerWidth;tudo()}})}
+const pega=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+if(EMBUTIDO)comeca(EMBUTIDO);else Promise.all([pega('dados.json'),pega('risco.json').catch(()=>null)]).then(([d,r])=>{R=r;comeca(d)}).catch(()=>{$('#h').textContent='Não foi possível carregar os focos agora';$('#lide').textContent='Tente de novo em alguns minutos.'});
 </script>
 </body>
 
